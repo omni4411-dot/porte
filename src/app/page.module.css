@@ -1,0 +1,59 @@
+.hub {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: 32px;
+  padding: 48px var(--gutter);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.mark {
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  font-size: 14px;
+}
+
+.title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.brand {
+  display: grid;
+  gap: 6px;
+  padding: 28px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur-fast) ease;
+}
+
+.brand:hover {
+  border-color: var(--color-text);
+}
+
+.brand strong {
+  letter-spacing: 0.12em;
+}
+
+.brand span {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .brands {
+    grid-template-columns: 1fr;
+  }
+}

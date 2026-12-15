@@ -1,0 +1,194 @@
+.hero {
+  --p: 0;
+  position: relative;
+  /* Figma file: hero runs 0–853 under the 93px bar (the prototype render added 27px on top).
+     --hu is the hero's own unit: the Figma scale, shrunk when the window is too
+     short so the whole composition (title to "Check Machines") fits on one screen. */
+  --hu: max(calc(var(--fx) * 0.55), min(var(--fx), calc(100svh / 853)));
+  height: calc(853 * var(--hu));
+  overflow: hidden;
+  isolation: isolate;
+  /* Figma: black with a faint grey band sloping down to the left behind the cup. */
+  background:
+    linear-gradient(172deg, transparent 30%, rgba(255, 255, 255, 0.055) 48%, rgba(255, 255, 255, 0.05) 66%, transparent 86%),
+    #020202;
+}
+
+/* Faint long-form copy running full width behind the title (design detail). */
+.backdrop {
+  position: absolute;
+  z-index: 0;
+  top: calc(222 * var(--hu));
+  left: 0;
+  width: calc(1340 * var(--fx));
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 300;
+  font-size: calc(20.7 * var(--fx));
+  line-height: 1.169;
+  color: rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+  user-select: none;
+  transform: translate3d(0, calc(var(--p) * 60px), 0);
+}
+
+.backdrop span {
+  display: block;
+}
+
+.title {
+  position: absolute;
+  z-index: 1;
+  /* Figma: wordmark box 663 × 94 at x 333, y 169 (frame centre is 640). */
+  top: calc(169 * var(--hu));
+  left: calc(50% - 308 * var(--hu));
+  width: calc(663 * var(--hu));
+  margin: 0;
+  line-height: 0;
+  color: #7a6954;
+  opacity: calc(1 - var(--p) * 1.4);
+  transform: translate3d(0, calc(var(--p) * 140px), 0);
+  animation: title-in 1.4s var(--ease-out) both;
+}
+
+/* Figma wordmark (traced at 400%): 6568 × 928 viewBox, coloured by currentColor. */
+.mark {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6568 / 928;
+  background-color: currentColor;
+  -webkit-mask: url("/pretaboire/wordmark.svg") center / 100% 100% no-repeat;
+  mask: url("/pretaboire/wordmark.svg") center / 100% 100% no-repeat;
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+/* Cup + steam, in front of the title. The stage is Figma's original cup file
+   (1346 × 2019, mark at its top sits above the hero and is clipped off). */
+.stage {
+  position: absolute;
+  z-index: 2;
+  /* Figma: file placed at x 305, y -194, 670.2 wide (cup top lands at y 249). */
+  left: calc(50% - 335 * var(--hu));
+  top: calc(-194 * var(--hu));
+  width: calc(670.2 * var(--hu));
+  transform: translate3d(0, calc(var(--p) * -90px), 0) scale(calc(1 + var(--p) * 0.08));
+  animation: stage-in 1.6s 0.15s var(--ease-out) both;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+.cup {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Hide the small mark the source file carries above the cup. */
+  clip-path: inset(30% 0 0 0);
+}
+
+/* Steam: Figma layer 167 × 306 at x 566, y 26, in front of the cup. */
+.smoke {
+  position: absolute;
+  z-index: 1;
+  left: 38.94%;
+  top: 21.886%;
+  width: 24.918%;
+  height: auto;
+  aspect-ratio: 167 / 306;
+  /* Measured against the Figma render: the steam shows at ~55% strength. */
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cta {
+  position: absolute;
+  z-index: 3;
+  /* Figma: the rule is centred at x 648, not on the frame centre. */
+  left: calc(50% + 8 * var(--hu));
+  top: calc(763 * var(--hu));
+  transform: translateX(-50%);
+  opacity: calc(1 - var(--p) * 2.5);
+}
+
+/* Figma: 255-wide rule under "Check Machines"; 13.6px text, arrow 19 after it. */
+.cta a {
+  gap: calc(19 * var(--fx));
+  min-width: calc(255 * var(--fx));
+  padding: calc(12 * var(--fx)) 0 calc(9 * var(--fx));
+  font-size: max(12px, calc(13.6 * var(--fx)));
+  font-weight: 600;
+}
+
+.cta a::after {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .hero {
+    height: max(100svh, 640px);
+  }
+
+  .title {
+    left: 50%;
+    transform: translate3d(-50%, calc(var(--p) * 140px), 0);
+  }
+
+  .backdrop {
+    top: 24%;
+  }
+
+  /* Same visible cup size as before: the file is 1.218× the cup, which starts
+     0.661 of the file's width below its top. */
+  .stage {
+    left: 50%;
+    top: 31%;
+    width: calc(min(66vw, 520px) * 1.218);
+    margin-top: calc(min(66vw, 520px) * -0.805);
+    transform: translate3d(-52.6%, calc(var(--p) * -90px), 0);
+  }
+
+  .cta {
+    top: auto;
+    bottom: 8%;
+    left: 50%;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .title {
+    top: 21%;
+    width: clamp(280px, 86vw, 440px);
+  }
+
+  .backdrop {
+    top: 29%;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .stage {
+    top: 34%;
+    width: calc(94vw * 1.218);
+    margin-top: calc(94vw * -0.805);
+  }
+
+  .cta {
+    left: 20px;
+    right: 20px;
+    transform: none;
+  }
+}
+

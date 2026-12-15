@@ -1,0 +1,200 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   Shared scale lives on :root; each brand zone overrides colour/type
+   through [data-brand="..."] so one component library themes 3 ways.
+------------------------------------------------------------------- */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --content-max: 1440px;
+  --radius-pill: 999px;
+  --radius-card: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 900ms;
+
+  /* Neutral defaults (overridden per brand) */
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-text: #111111;
+  --color-muted: #666666;
+  --color-accent: #333333;
+  --color-accent-ink: #ffffff;
+  --color-line: rgba(0, 0, 0, 0.12);
+  --color-focus: #2f6fed;
+}
+
+[data-brand="pretaboire"] {
+  /* 1 Figma px at the 1280-wide design, scaled with the viewport (capped at 1440). */
+  --fx: calc(min(100vw - var(--sbw, 0px), 1440px) / 1280);
+  --color-bg: #0a0908;
+  --color-bg-raise: #131210;
+  --color-surface: #1a1816;
+  --color-text: #f1ebe1;
+  --color-muted: rgba(241, 235, 225, 0.62);
+  --color-faint: rgba(241, 235, 225, 0.16);
+  --color-gold: #a88f69;
+  --color-gold-bright: #c9ad80;
+  --color-accent: #34503d; /* Menu pill green from the design */
+  --color-accent-hover: #3f6049;
+  --color-accent-ink: #eef0e6;
+  --color-line: rgba(241, 235, 225, 0.18);
+  --color-focus: #c9ad80;
+}
+
+/* A brand zone paints its own canvas from its tokens. */
+[data-brand] {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Let the page canvas (overscroll, bars) match the active brand zone. */
+html:has([data-brand="pretaboire"]) {
+  background: #0a0908;
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-gold, #333);
+  color: var(--color-bg);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-radius: var(--radius-card);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* Scroll-reveal: hidden only once the observer is running (.reveal-ready),
+   so content stays visible if the script never loads. */
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-ready [data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready [data-reveal]:not(.is-visible) {
+    transform: none;
+  }
+}

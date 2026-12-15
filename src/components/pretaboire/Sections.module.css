@@ -1,0 +1,743 @@
+/*
+  PRETABOIRE home sections, laid out from the 1280-wide Figma frame.
+  Every desktop measurement is "Figma px × --fx", so the page scales
+  with the viewport exactly like the design (capped at 1440px wide).
+  Below 900px the absolute layouts fall back to a simple stacked flow.
+*/
+
+.promise,
+.hospitality,
+.scale,
+.sectors,
+.excellence,
+.gather {
+  --fx: calc(min(100vw - var(--sbw, 0px), 1440px) / 1280);
+  --w: calc(1280 * var(--fx));
+  position: relative;
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- shared type ---------- */
+
+.serifTitle {
+  margin: 0;
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 400;
+  font-size: max(22px, calc(27.5 * var(--fx)));
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+.accent {
+  font-style: normal;
+  color: #4a6a44;
+}
+
+.small {
+  margin: 0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: max(12px, calc(15.8 * var(--fx)));
+  line-height: 1.424;
+  letter-spacing: 0.005em;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.sparkle {
+  display: block;
+  color: #fff;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #111;
+}
+
+figure.hospLeft,
+figure.hospRight,
+figure.petiteImg,
+figure.petiteLImg {
+  margin: 0;
+  overflow: hidden;
+}
+
+.hospLeft img,
+.hospRight img,
+.petiteImg img,
+.petiteLImg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.hospLeft:hover img,
+.hospRight:hover img,
+.petiteImg:hover img,
+.petiteLImg:hover img {
+  transform: scale(1.03);
+}
+
+/* "Petite ↗" link with the thin rule */
+.formatLink {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(22 * var(--fx));
+  min-width: max(120px, calc(146 * var(--fx)));
+  padding: 0 calc(15 * var(--fx)) calc(12 * var(--fx));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 400;
+  font-size: max(18px, calc(23.5 * var(--fx)));
+  line-height: 1.2;
+  color: #fff;
+}
+
+.formatArrow {
+  width: max(10px, calc(12 * var(--fx)));
+  height: auto;
+  stroke-width: 1.6;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+/* Hover state from the design (Component 1): a #151515 panel, 52 tall,
+   sitting on the rule across the full link width. */
+.formatLink::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-11 * var(--fx)) 0 0;
+  background: #151515;
+  opacity: 0;
+  transition: opacity var(--dur-med) ease;
+}
+
+.formatLink:hover::before,
+.formatLink:focus-visible::before {
+  opacity: 1;
+}
+
+/* Petite (Component 1): text 25 in, small arrow at x 101 that grows to 14 on hover. */
+.petiteText .formatLink {
+  gap: calc(15 * var(--fx));
+  padding-left: calc(25 * var(--fx));
+}
+
+.petiteText .formatArrow {
+  width: max(7px, calc(7 * var(--fx)));
+  align-self: flex-end;
+  margin-bottom: 0.2em;
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.petiteText .formatLink:hover .formatArrow,
+.petiteText .formatLink:focus-visible .formatArrow {
+  width: max(12px, calc(14 * var(--fx)));
+}
+
+/* ---------- Promise (under hero) ---------- */
+
+.promise {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * var(--fx));
+  height: calc(257 * var(--fx));
+  padding: calc(62 * var(--fx)) var(--gutter) 0;
+  text-align: center;
+  background: linear-gradient(180deg, #030303 0%, #080705 100%);
+}
+
+.promise p {
+  max-width: max(280px, calc(362 * var(--fx)));
+  margin: 0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: max(13px, calc(15.9 * var(--fx)));
+  line-height: 1.415;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Hospitality band ---------- */
+
+.hospitality {
+  height: calc(550 * var(--fx));
+  background: linear-gradient(180deg, #0c0a08 0%, #120f0c 55%, #171310 100%);
+}
+
+.hospLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(574 * var(--fx));
+  height: calc(504 * var(--fx));
+}
+
+.hospText {
+  position: absolute;
+  top: calc(90 * var(--fx));
+  left: calc(632 * var(--fx));
+  width: calc(300 * var(--fx));
+}
+
+.hospText .serifTitle {
+  line-height: 1.418;
+}
+
+.hospText .small {
+  margin-top: calc(110 * var(--fx));
+  max-width: calc(285 * var(--fx));
+}
+
+.hospRight {
+  position: absolute;
+  top: calc(2 * var(--fx));
+  right: 0;
+  width: calc(295 * var(--fx));
+  height: calc(394 * var(--fx));
+}
+
+/* ---------- Choose the Scale ---------- */
+
+.scale {
+  height: calc(1400 * var(--fx));
+}
+
+.scaleHead .serifTitle {
+  line-height: 1.382;
+}
+
+.scaleHead {
+  position: absolute;
+  top: calc(142 * var(--fx));
+  right: calc(28 * var(--fx));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.rule {
+  display: block;
+  width: calc(282 * var(--fx));
+  height: 1px;
+  margin-top: calc(4 * var(--fx));
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4));
+}
+
+.scaleIntro {
+  position: absolute;
+  top: calc(366 * var(--fx));
+  right: calc(34 * var(--fx));
+  width: calc(254 * var(--fx));
+  text-align: right;
+}
+
+.scaleIntro .sparkle {
+  margin: 0 calc(117 * var(--fx)) calc(41 * var(--fx)) auto;
+}
+
+.petiteImg {
+  position: absolute;
+  top: calc(138 * var(--fx));
+  left: calc(34 * var(--fx));
+  width: calc(278 * var(--fx));
+  height: calc(321 * var(--fx));
+}
+
+.petiteText {
+  position: absolute;
+  top: calc(356 * var(--fx));
+  left: calc(344 * var(--fx));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(39 * var(--fx));
+}
+
+.grandeMedia {
+  position: absolute;
+  top: calc(673 * var(--fx));
+  left: 0;
+  width: calc(517 * var(--fx));
+  height: calc(603 * var(--fx));
+  overflow: hidden;
+}
+
+.principles {
+  position: absolute;
+  top: calc(674 * var(--fx));
+  left: calc(534 * var(--fx));
+  width: calc(240 * var(--fx));
+}
+
+.grandeLink {
+  position: absolute;
+  top: calc(1231 * var(--fx));
+  left: calc(550 * var(--fx));
+}
+
+.grandeCaption {
+  position: absolute;
+  top: calc(1306 * var(--fx));
+  left: calc(29 * var(--fx));
+}
+
+.petiteLImg {
+  position: absolute;
+  top: calc(595 * var(--fx));
+  right: 0;
+  width: calc(231 * var(--fx));
+  height: calc(346 * var(--fx));
+}
+
+.petiteLText {
+  position: absolute;
+  top: calc(893 * var(--fx));
+  right: calc(36 * var(--fx));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(34 * var(--fx));
+}
+
+.petiteText .small,
+.petiteLText .small,
+.scaleIntro .small,
+.grandeCaption {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* One-line captions are set without the extra tracking. */
+.petiteText .small,
+.petiteLText .small,
+.grandeCaption {
+  letter-spacing: 0;
+}
+
+.petiteLText .formatLink {
+  margin-right: calc(226 * var(--fx));
+}
+
+/* ---------- Sectors served ---------- */
+
+.sectors {
+  padding-top: calc(40 * var(--fx));
+}
+
+.sectorsHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 calc(28 * var(--fx)) 0 calc(26 * var(--fx));
+  text-align: right;
+}
+
+.sectorsHead .small {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+/* Figma sets this heading looser than the other serif titles. */
+.sectorsHead .serifTitle {
+  line-height: 1.47;
+}
+
+/* ---------- Excellence ---------- */
+
+.excellence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(71 * var(--fx)) 0 0;
+  text-align: center;
+}
+
+.excellenceTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: calc(47 * var(--fx)) 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 300;
+  font-variation-settings: "opsz" 48, "SOFT" 0, "WONK" 0;
+  font-size: max(20px, calc(29 * var(--fx)));
+  line-height: 1.35;
+  letter-spacing: 0.009em;
+  color: #fff;
+}
+
+.excellenceTitle .emLine {
+  font-size: 1.62em;
+  line-height: 1.27;
+}
+
+.excellenceTitle em {
+  font-style: italic;
+}
+
+.excellenceMedia {
+  position: relative;
+  width: calc(1225 * var(--fx));
+  height: calc(624 * var(--fx));
+  margin-top: calc(99 * var(--fx));
+  overflow: hidden;
+}
+
+.excellenceBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(860 * var(--fx));
+  margin-top: calc(59 * var(--fx));
+}
+
+.excellenceBody .small {
+  max-width: calc(700 * var(--fx));
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Tell us how your people gather ---------- */
+
+.gather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(118 * var(--fx));
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Figma: 201.3 × 244.8 monogram, #141414, 249 below the section top. */
+.monogram {
+  position: absolute;
+  top: calc(249 * var(--fx));
+  width: calc(201.3 * var(--fx));
+  aspect-ratio: 1964 / 2388;
+  background-color: #141414;
+  -webkit-mask: url("/pretaboire/monogram.svg") center / 100% 100% no-repeat;
+  mask: url("/pretaboire/monogram.svg") center / 100% 100% no-repeat;
+}
+
+.monoLeft {
+  left: calc(79 * var(--fx));
+}
+
+.monoRight {
+  right: calc(92 * var(--fx));
+}
+
+.gatherArt {
+  width: calc(180 * var(--fx));
+  height: auto;
+  /* Figma: the lines read as a dim grey (peak ~ #3a3a3a) on black. */
+  filter: opacity(0.32);
+}
+
+.gatherTitle {
+  margin: calc(10 * var(--fx)) 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 300;
+  font-variation-settings: "opsz" 48, "SOFT" 0, "WONK" 0;
+  font-size: max(20px, calc(29 * var(--fx)));
+  letter-spacing: 0.009em;
+  line-height: 1.186;
+  color: #fff;
+}
+
+.contactLink {
+  margin-top: calc(47 * var(--fx));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: max(12px, calc(16 * var(--fx)));
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.contactLink:hover,
+.contactLink:focus-visible {
+  border-color: currentColor;
+}
+
+.gatherBody {
+  width: min(100%, calc(720 * var(--fx)));
+  margin-top: calc(62 * var(--fx));
+}
+
+.designBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(42 * var(--fx));
+  width: 100%;
+  padding-right: calc(18 * var(--fx));
+  height: max(56px, calc(79 * var(--fx)));
+  margin-top: calc(80 * var(--fx));
+  background: #151515;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: max(13px, calc(18.5 * var(--fx)));
+  color: #fff;
+  transition: background-color var(--dur-med) ease;
+}
+
+.designBar svg {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+/* Hover state from the design (Component 2): lighter bar, corner turns 90°. */
+.designBar:hover,
+.designBar:focus-visible {
+  background: #232323;
+}
+
+.designBar:hover svg,
+.designBar:focus-visible svg {
+  transform: rotate(90deg);
+}
+
+/* Desktop: each original Figma file sits inside its frame exactly as in the design
+   (measured against the Figma render), not a centred cover crop. */
+@media (min-width: 901px) {
+  .hospLeft img,
+  .hospRight img,
+  .petiteImg img,
+  .grandeMedia .cover,
+  .excellenceMedia .cover {
+    position: absolute;
+    max-width: none;
+    object-fit: fill;
+  }
+
+  /* 1287×1931 file at 579.1 wide */
+  .hospLeft img {
+    left: calc(-6 * var(--fx));
+    top: calc(-181.5 * var(--fx));
+    width: calc(579.1 * var(--fx));
+    height: calc(868.8 * var(--fx));
+  }
+
+  /* 927×1647 file at 295 wide */
+  .hospRight img {
+    left: 0;
+    top: calc(-65.5 * var(--fx));
+    width: calc(295 * var(--fx));
+    height: calc(524.1 * var(--fx));
+  }
+
+  /* 1287×1930 file at 287.4 wide */
+  .petiteImg img {
+    left: calc(-7 * var(--fx));
+    top: calc(-69.5 * var(--fx));
+    width: calc(287.4 * var(--fx));
+    height: calc(431 * var(--fx));
+  }
+
+  /* Figma shows the video's edge carried on to the frame's right side (x 511–517).
+     The same poster, stretched 1.2% wider, sits behind the video to fill that strip. */
+  .grandeMedia {
+    background: url("/pretaboire/figma/grande-poster.png") calc(-9 * var(--fx)) calc(-160.5 * var(--fx)) /
+      calc(526 * var(--fx)) calc(923.9 * var(--fx)) no-repeat #000;
+  }
+
+  /* 1080×1920 video layer, 160 above the frame */
+  .grandeMedia .cover {
+    left: calc(-9 * var(--fx));
+    top: calc(-160.5 * var(--fx));
+    width: calc(519.7 * var(--fx));
+    height: calc(923.9 * var(--fx));
+  }
+
+  /* 1280×720 video at 1240.8 wide, 26 above the frame */
+  .excellenceMedia .cover {
+    left: 0;
+    top: calc(-26 * var(--fx));
+    width: calc(1240.8 * var(--fx));
+    height: calc(698 * var(--fx));
+  }
+}
+
+/* Desktop: Figma's line drawing, file placed at x 495, 74.7 below the section top,
+   273 wide; it does not push the title (which keeps its own offset). */
+@media (min-width: 901px) {
+  .gatherArt {
+    position: absolute;
+    top: calc(74.7 * var(--fx));
+    left: calc(50% - 145 * var(--fx));
+    width: calc(273 * var(--fx));
+  }
+
+  /* Keep the looser two-line title from pushing the logo row down. */
+  .sectorsHead {
+    margin-bottom: calc(-3 * var(--fx));
+  }
+  .sectorsHead .serifTitle {
+    margin-top: calc(-4 * var(--fx));
+  }
+  .sectorsHead .small {
+    position: relative;
+    top: calc(4 * var(--fx));
+  }
+  .gatherTitle {
+    position: relative;
+    left: calc(8 * var(--fx));
+    margin-top: calc(265 * var(--fx));
+  }
+}
+
+/* Centre the 1280 frame on screens wider than 1440 */
+@media (min-width: 1441px) {
+  .hospText,
+  .petiteImg,
+  .petiteText,
+  .principles,
+  .grandeLink,
+  .grandeCaption {
+    margin-left: calc((100vw - var(--w)) / 2);
+  }
+  .scaleHead,
+  .scaleIntro,
+  .petiteLText {
+    margin-right: calc((100vw - var(--w)) / 2);
+  }
+}
+
+/* ---------- Tablet / mobile: stacked flow ---------- */
+
+@media (max-width: 900px) {
+  .hospitality,
+  .scale {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 0 64px;
+  }
+
+  .hospLeft,
+  .hospText,
+  .hospRight,
+  .scaleHead,
+  .scaleIntro,
+  .petiteImg,
+  .petiteText,
+  .grandeMedia,
+  .principles,
+  .grandeLink,
+  .grandeCaption,
+  .petiteLImg,
+  .petiteLText {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  .hospLeft {
+    aspect-ratio: 574 / 504;
+  }
+
+  .hospText {
+    padding-inline: var(--gutter);
+  }
+
+  .hospText .small {
+    margin-top: 20px;
+    max-width: none;
+  }
+
+  .hospRight {
+    width: 60%;
+    aspect-ratio: 295 / 394;
+    align-self: flex-end;
+  }
+
+  .scale {
+    padding-top: 72px;
+  }
+
+  .scaleHead,
+  .scaleIntro,
+  .petiteText,
+  .principles,
+  .grandeLink,
+  .grandeCaption,
+  .petiteLText {
+    margin-inline: var(--gutter);
+  }
+
+  .rule {
+    width: 60%;
+  }
+
+  .scaleIntro .sparkle {
+    margin: 0 0 16px auto;
+  }
+
+  .petiteImg,
+  .petiteLImg {
+    width: 70%;
+    aspect-ratio: 278 / 321;
+    margin-inline: var(--gutter);
+  }
+
+  .petiteLImg {
+    align-self: flex-end;
+    margin-top: 32px;
+  }
+
+  .grandeMedia {
+    width: 100%;
+    aspect-ratio: 517 / 603;
+    margin-top: 32px;
+  }
+
+  .grandeLink {
+    align-self: flex-start;
+  }
+
+  .petiteLText .formatLink {
+    margin-right: 0;
+  }
+
+  .sectorsHead {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+    padding-inline: var(--gutter);
+    text-align: left;
+  }
+
+  .excellenceMedia {
+    width: calc(100% - 2 * var(--gutter));
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .excellenceBody {
+    width: auto;
+    gap: 16px;
+    padding-inline: var(--gutter);
+  }
+
+  .monogram {
+    display: none;
+  }
+
+  /* The file has padding around the drawing; this keeps the drawing 120px wide. */
+  .gatherArt {
+    width: 183px;
+    margin: -24px 0 -52px;
+  }
+}
+
+.designBar > span {
+  position: relative;
+  top: calc(5 * var(--fx));
+}

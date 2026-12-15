@@ -1,0 +1,77 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Text with a thin rule beneath, as in the hero "Check Machines". */
+.line {
+  position: relative;
+  justify-content: center;
+  min-width: 296px;
+  padding: 14px 8px 16px;
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left;
+  transition: background-color var(--dur-med) ease;
+}
+
+.line:hover::after {
+  background: var(--color-gold);
+}
+
+.pill {
+  padding: 14px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.pill:hover {
+  background: var(--color-accent-hover);
+}
+
+.ghost {
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line);
+}
+
+.ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-bright);
+}
+
+@media (max-width: 480px) {
+  .line {
+    min-width: 0;
+    width: 100%;
+  }
+}

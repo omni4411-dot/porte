@@ -1,0 +1,271 @@
+/* Footer laid out from the Figma frame (1280 wide), scaled by --fx. */
+.footer {
+  --fx: calc(min(100vw - var(--sbw, 0px), 1440px) / 1280);
+  position: relative;
+  height: calc(765 * var(--fx));
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.tagline {
+  position: absolute;
+  top: calc(112.5 * var(--fx));
+  left: calc(40 * var(--fx));
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: max(17px, calc(24 * var(--fx)));
+  line-height: 1.396;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.col {
+  position: absolute;
+  width: calc(250 * var(--fx));
+}
+
+.colA {
+  top: calc(107.5 * var(--fx));
+  left: calc(265 * var(--fx));
+  width: calc(243 * var(--fx));
+}
+
+.colB {
+  top: calc(107.5 * var(--fx));
+  left: calc(612.5 * var(--fx));
+}
+
+.colSocial {
+  top: calc(565 * var(--fx));
+  left: calc(612.5 * var(--fx));
+}
+
+/* Figma: these two columns are narrower (arrow ends at x 837). */
+.colB,
+.colSocial {
+  width: calc(225 * var(--fx));
+}
+
+.colTitle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0;
+  font-size: max(12px, calc(14 * var(--fx)));
+  font-weight: 700;
+  color: #fff;
+}
+
+.colTitle svg {
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+}
+
+.col ul {
+  display: grid;
+  gap: max(10px, calc(21.9 * var(--fx)));
+  margin: calc(20.5 * var(--fx)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.col li {
+  line-height: max(18px, calc(18 * var(--fx)));
+}
+
+.col li a {
+  font-size: max(11px, calc(12 * var(--fx)));
+  color: rgba(255, 255, 255, 0.62);
+  transition: color var(--dur-fast) ease;
+}
+
+.col li a:hover,
+.col li a:focus-visible,
+.colTitle:hover {
+  color: #fff;
+}
+
+.wordmark {
+  position: absolute;
+  /* Figma: wordmark box 655 × 93 at x 266, y 336 in the footer frame (+50 here). */
+  top: calc(386 * var(--fx));
+  left: calc(266 * var(--fx));
+  width: calc(655 * var(--fx));
+  color: #4b4b4b;
+  transition: color var(--dur-med) ease;
+}
+
+.wordmark:hover {
+  color: #5e5e5e;
+}
+
+/* Figma wordmark (traced at 400%): 6568 × 928 viewBox, coloured by currentColor. */
+.mark {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6568 / 928;
+  background-color: currentColor;
+  -webkit-mask: url("/pretaboire/wordmark.svg") center / 100% 100% no-repeat;
+  mask: url("/pretaboire/wordmark.svg") center / 100% 100% no-repeat;
+}
+
+.year {
+  position: absolute;
+  top: calc(482.3 * var(--fx));
+  left: calc(40 * var(--fx));
+  margin: 0;
+  font-size: max(11px, calc(14 * var(--fx)));
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card {
+  position: absolute;
+  top: calc(79.6 * var(--fx));
+  right: calc(22.4 * var(--fx));
+  width: calc(158.6 * var(--fx));
+  height: calc(416 * var(--fx));
+  padding: calc(12.4 * var(--fx)) calc(8 * var(--fx)) calc(8 * var(--fx));
+  border: 1px solid #1c1c1c;
+  background: #050505;
+}
+
+.card p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: max(10px, calc(12 * var(--fx)));
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.talk,
+.parent {
+  position: absolute;
+  display: block;
+  background: #151515;
+  font-size: max(11px, calc(14 * var(--fx)));
+  color: #fff;
+  transition: background-color var(--dur-med) ease;
+}
+
+.talk {
+  left: calc(8 * var(--fx));
+  right: calc(8 * var(--fx));
+  bottom: calc(8 * var(--fx));
+  height: calc(94.6 * var(--fx));
+}
+
+.talk span,
+.parent span {
+  position: absolute;
+  left: calc(9 * var(--fx));
+  bottom: calc(6 * var(--fx));
+}
+
+.parent span {
+  left: calc(12 * var(--fx));
+}
+
+.boxArrow {
+  position: absolute;
+  top: calc(13 * var(--fx));
+  right: calc(10 * var(--fx));
+  width: max(8px, calc(10 * var(--fx)));
+  height: max(8px, calc(10 * var(--fx)));
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.talk:hover,
+.parent:hover,
+.talk:focus-visible,
+.parent:focus-visible {
+  background: #12261a;
+}
+
+.talk:hover .boxArrow,
+.parent:hover .boxArrow {
+  transform: translate(2px, -2px);
+}
+
+.parent {
+  top: calc(667 * var(--fx));
+  left: calc(904 * var(--fx));
+  width: calc(345 * var(--fx));
+  height: calc(65 * var(--fx));
+}
+
+.venture {
+  position: absolute;
+  top: calc(713.5 * var(--fx));
+  left: calc(53 * var(--fx));
+  margin: 0;
+  font-size: max(11px, calc(14 * var(--fx)));
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .footer {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+    padding: 64px var(--gutter) 40px;
+  }
+
+  .tagline,
+  .col,
+  .wordmark,
+  .year,
+  .card,
+  .parent,
+  .venture {
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+  }
+
+  .tagline,
+  .wordmark,
+  .card,
+  .parent,
+  .venture {
+    grid-column: 1 / -1;
+  }
+
+  .wordmark {
+    position: relative;
+    justify-self: start;
+    width: 84vw;
+    order: 5;
+  }
+
+  .card {
+    position: relative;
+    min-height: 180px;
+    padding-bottom: 110px;
+  }
+
+  .talk {
+    height: 90px;
+  }
+
+  .parent {
+    position: relative;
+    height: 64px;
+    order: 6;
+  }
+
+  .year {
+    order: 7;
+  }
+
+  .venture {
+    order: 8;
+  }
+}

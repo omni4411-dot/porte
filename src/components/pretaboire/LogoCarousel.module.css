@@ -1,0 +1,103 @@
+/* Measurements from the 1280-wide Figma frame, scaled by --fx. */
+.wrap {
+  --fx: calc(min(100vw - var(--sbw, 0px), 1440px) / 1280);
+  margin-top: calc(112 * var(--fx));
+}
+
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(252 * var(--fx));
+  /* Room above the cards for the corner marks that sit outside them. */
+  padding-top: calc(14 * var(--fx));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  position: relative;
+  height: calc(100 * var(--fx));
+  min-height: 84px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  scroll-snap-align: start;
+  transition: background-color var(--dur-med) ease;
+  cursor: default;
+}
+
+.name {
+  position: absolute;
+  left: calc(31 * var(--fx));
+  bottom: calc(-2 * var(--fx));
+  font-size: max(10px, calc(11 * var(--fx)));
+  color: rgba(255, 255, 255, 0.25);
+  transition: color var(--dur-fast) ease;
+}
+
+.arrow {
+  position: absolute;
+  top: calc(-14 * var(--fx));
+  right: calc(30 * var(--fx));
+  width: max(8px, calc(10 * var(--fx)));
+  height: max(8px, calc(10 * var(--fx)));
+  color: rgba(255, 255, 255, 0.92);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+/* Active state from the design: green card, label top-left, arrow bottom-right. */
+.card:hover,
+.card:focus-visible {
+  background: #12261a;
+}
+
+.card:hover .name,
+.card:focus-visible .name {
+  top: 18px;
+  left: 18px;
+  bottom: auto;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  top: auto;
+  bottom: 8px;
+  transform: rotate(90deg);
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(46 * var(--fx));
+  padding: calc(51 * var(--fx)) calc(22 * var(--fx)) 0 0;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.controls svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+.controls button:disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .rail {
+    grid-auto-columns: 44vw;
+  }
+}
