@@ -34,13 +34,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://waefandb.example"),
-  title: {
-    default: "WAE F&B",
-    template: "%s | WAE F&B",
-  },
-  description:
-    "WAE F&B: three brands across the brewing journey — LORIENTALIS, BREWMATIC and PRETABOIRE.",
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000",
+  ),
+  title: "Prêt à Boire",
+  description: "Hospitality is a craft. We have built a discipline around it.",
 };
 
 export const viewport: Viewport = {

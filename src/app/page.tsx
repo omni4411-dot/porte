@@ -1,23 +1,41 @@
-import Link from "next/link";
-import { brands } from "@/content/pretaboire";
-import styles from "./page.module.css";
+import type { Metadata } from "next";
+import { Hero } from "@/components/pretaboire/Hero";
+import { Excellence, Gather, Hospitality, Promise, Scale, Sectors } from "@/components/pretaboire/Sections";
+import { SiteFooter } from "@/components/pretaboire/SiteFooter";
+import { SiteHeader } from "@/components/pretaboire/SiteHeader";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
-/** WAE F&B parent hub — links to the three brand zones (PRD §6). */
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Prêt à Boire — The brewing experience",
+  description:
+    "Your menu, your rituals and your standards, delivered by a trained team and sustained at the same level every day. Choose the scale: Petite, Petite L or Grande.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Prêt à Boire — The brewing experience",
+    description: "Hospitality is a craft. We have built a discipline around it.",
+    images: [{ url: "/pretaboire/cups-duo.webp", width: 1280, height: 720 }],
+    type: "website",
+  },
+};
+
+export default function PretaboireHome() {
   return (
-    <main className={styles.hub}>
-      <p className={styles.mark}>WAE F&amp;B</p>
-      <h1 className={styles.title}>Three brands. One brewing journey.</h1>
-      <ul className={styles.brands}>
-        {brands.map((b) => (
-          <li key={b.href}>
-            <Link href={b.href} className={styles.brand}>
-              <strong>{b.label}</strong>
-              <span>{b.role}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </main>
+    <div data-brand="pretaboire">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <Promise />
+        <Hospitality />
+        <Scale />
+        <Sectors />
+        <Excellence />
+        <Gather />
+      </main>
+      <SiteFooter />
+      <RevealObserver />
+    </div>
   );
 }

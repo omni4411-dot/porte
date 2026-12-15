@@ -46,7 +46,7 @@ export function SiteFooter() {
         </ul>
       </nav>
 
-      <Link href="/pretaboire" className={styles.wordmark} aria-label="Prêt à Boire home">
+      <Link href="/" className={styles.wordmark} aria-label="Prêt à Boire home">
         <span className={styles.mark} aria-hidden="true" />
       </Link>
 

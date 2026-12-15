@@ -12,7 +12,7 @@ export type NavLink = { label: string; href: string };
 export type ImageRef = { src: string; alt: string; width: number; height: number };
 
 export const brandNav: NavLink[] = [
-  { label: "Home", href: "/pretaboire" },
+  { label: "Home", href: "/" },
   { label: "Our story", href: "/pretaboire/our-story" },
   { label: "The experiences", href: "/pretaboire/the-experiences" },
   { label: "Petite", href: "/pretaboire/petite" },
@@ -27,7 +27,7 @@ export const brandNav: NavLink[] = [
 export const brands: (NavLink & { role: string; current?: boolean })[] = [
   { label: "LORIENTALIS", href: "/lorientalis", role: "Brewing botanicals" },
   { label: "BREWMATIC", href: "/brewmatic", role: "Brewing essentials" },
-  { label: "PRETABOIRE", href: "/pretaboire", role: "Brewing experience", current: true },
+  { label: "PRETABOIRE", href: "/", role: "Brewing experience", current: true },
 ];
 
 export const hero = {
